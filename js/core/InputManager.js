@@ -32,6 +32,9 @@ export class InputManager {
     this.domElement.addEventListener('mouseup', this.onMouseUp.bind(this));
     this.domElement.addEventListener('click', this.onClick.bind(this));
     
+    // Add zoom with mouse wheel
+    this.domElement.addEventListener('wheel', this.onWheel.bind(this));
+    
     // Keyboard events
     window.addEventListener('keydown', this.onKeyDown.bind(this));
     window.addEventListener('keyup', this.onKeyUp.bind(this));
@@ -128,6 +131,16 @@ export class InputManager {
     }));
   }
   
+  onWheel(event) {
+    event.preventDefault();
+    const zoomAmount = event.deltaY * 0.05;
+    this.callbacks.key.forEach(callback => callback({
+      key: 'wheel',
+      wheelDelta: zoomAmount,
+      state: 'wheel'
+    }));
+  }
+  
   isKeyPressed(key) {
     return this.keys[key] === true;
   }
@@ -168,4 +181,3 @@ export class InputManager {
     this.selectedEntity = entity;
   }
 }
-

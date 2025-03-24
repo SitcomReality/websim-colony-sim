@@ -26,6 +26,9 @@ class Game {
     );
     this.gameLoop = new GameLoop(this.update.bind(this));
     
+    // Camera setup for input handling
+    this.world.camera.updatePosition();
+    
     this.lastTime = 0;
     this.initialized = false;
   }
@@ -68,7 +71,7 @@ class Game {
   
   initializeGameState() {
     // If we're the first player, initialize the world
-    if (Object.keys(this.networkManager.peers || {}).length <= 1) {
+    if (Object.keys(this.networkManager.peers).length <= 1) {
       console.log("Initializing new world...");
       // Generate a new world and sync it
       this.world.generate();

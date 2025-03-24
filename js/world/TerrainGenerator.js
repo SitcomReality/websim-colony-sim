@@ -47,18 +47,18 @@ export class TerrainGenerator {
   }
   
   noise(x, y) {
-    // Simple noise function (this should be replaced with a proper noise function)
-    // In a real implementation, you would use Perlin or Simplex noise
+    // Improved noise function
+    const nx = x / 15 + this.seed;
+    const ny = y / 15 + this.seed;
     
-    // This is just a placeholder implementation
-    const nx = x / 10 + this.seed;
-    const ny = y / 10 + this.seed;
+    // Create more varied terrain with multiple noise functions
+    const base = (Math.sin(nx) * Math.cos(ny)) * 0.25 + 0.5;
+    const detail = (Math.sin(nx * 2) * Math.cos(ny * 2)) * 0.1;
     
-    return (Math.sin(nx) + Math.cos(ny)) * 0.25 + 0.5;
+    return base + detail;
   }
   
   setSeed(seed) {
     this.seed = seed;
   }
 }
-

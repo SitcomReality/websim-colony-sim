@@ -11,14 +11,14 @@ export class Camera {
     );
     
     // Initial position looking down at the world
-    this.threeCamera.position.set(25, 25, 25);
+    this.threeCamera.position.set(25, 30, 50);
     this.threeCamera.lookAt(25, 0, 25);
     
     // Camera controls
     this.target = new THREE.Vector3(25, 0, 25);
-    this.distance = 25;
+    this.distance = 40;
     this.minDistance = 5;
-    this.maxDistance = 50;
+    this.maxDistance = 100;
     
     // Rotation angles in radians
     this.theta = Math.PI / 4; // horizontal angle
@@ -100,4 +100,3 @@ export class Camera {
     return { x: intersection.x, y: intersection.z };
   }
 }
-

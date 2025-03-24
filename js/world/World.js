@@ -21,6 +21,9 @@ export class World {
     
     // Initialize the renderer with the camera
     this.renderer.setCamera(this.camera);
+    
+    // Force first render
+    this.render();
   }
   
   generate() {
@@ -244,4 +247,3 @@ export class World {
     if (data.terrain) this.terrain.deserialize(data.terrain);
   }
 }
-
