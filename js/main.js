@@ -68,7 +68,7 @@ class Game {
   
   initializeGameState() {
     // If we're the first player, initialize the world
-    if (Object.keys(this.networkManager.peers).length <= 1) {
+    if (Object.keys(this.networkManager.peers || {}).length <= 1) {
       console.log("Initializing new world...");
       // Generate a new world and sync it
       this.world.generate();
@@ -204,4 +204,3 @@ window.addEventListener('DOMContentLoaded', () => {
   const game = new Game();
   game.initialize();
 });
-
