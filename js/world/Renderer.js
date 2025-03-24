@@ -33,11 +33,11 @@ export class Renderer {
   
   setupLights() {
     // Add ambient light
-    const ambientLight = new THREE.AmbientLight(0xcccccc, 0.6);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8); 
     this.scene.add(ambientLight);
     
     // Add directional light (sun)
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 1.0);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 1.2); 
     directionalLight.position.set(1, 1, 0.5).normalize();
     this.scene.add(directionalLight);
   }

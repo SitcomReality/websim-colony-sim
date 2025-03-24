@@ -22,6 +22,9 @@ export class World {
     // Initialize the renderer with the camera
     this.renderer.setCamera(this.camera);
     
+    // Generate default terrain to prevent black screen
+    this.generate();
+    
     // Force first render
     this.render();
   }
