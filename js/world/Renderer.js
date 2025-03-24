@@ -32,14 +32,19 @@ export class Renderer {
   }
   
   setupLights() {
-    // Add ambient light
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8); 
+    // Add stronger ambient light
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
     this.scene.add(ambientLight);
     
     // Add directional light (sun)
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 1.2); 
-    directionalLight.position.set(1, 1, 0.5).normalize();
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    directionalLight.position.set(50, 100, 50);
+    directionalLight.castShadow = true;
     this.scene.add(directionalLight);
+    
+    // Add hemisphere light for better outdoor lighting
+    const hemisphereLight = new THREE.HemisphereLight(0xffffff, 0x444444, 0.8);
+    this.scene.add(hemisphereLight);
   }
   
   setCamera(camera) {

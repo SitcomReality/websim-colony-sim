@@ -22,16 +22,17 @@ export class World {
     // Initialize the renderer with the camera
     this.renderer.setCamera(this.camera);
     
-    // Generate default terrain to prevent black screen
-    this.generate();
-    
     // Force first render
     this.render();
   }
   
   generate() {
+    console.log("Generating world...");
     // Generate terrain using the terrain generator
     this.terrainGenerator.generate(this.terrain);
+    console.log("World generation complete");
+    // Force first render after generation
+    this.render();
   }
   
   update(deltaTime) {

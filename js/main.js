@@ -55,32 +55,44 @@ class Game {
   setupNetworkHandlers() {
     // Listen for room state updates
     this.networkManager.subscribeRoomState((roomState) => {
+      console.log("Room state update received:", roomState);
       this.handleRoomStateUpdate(roomState);
     });
     
     // Listen for presence updates (other players)
     this.networkManager.subscribePresence((presence) => {
+      console.log("Presence update received:", presence);
       this.handlePresenceUpdate(presence);
     });
     
     // Listen for presence update requests
     this.networkManager.subscribePresenceUpdateRequests((request, fromClientId) => {
+      console.log("Presence update request received:", request, fromClientId);
       this.handlePresenceUpdateRequest(request, fromClientId);
     });
   }
   
   initializeGameState() {
+    console.log("Initializing game state...");
+    console.log("Peers:", this.networkManager.peers);
+    
     // If we're the first player, initialize the world
-    if (!this.networkManager.room || !this.networkManager.room.peers || Object.keys(this.networkManager.room.peers).length <= 1) {
-      console.log("Initializing new world...");
+    if (!this.networkManager.peers || Object.keys(this.networkManager.peers).length <= 1) {
+      console.log("Initializing new world as first player...");
       // Generate a new world and sync it
       this.world.generate();
+      
+      // Force initial render
+      this.world.render();
+      
       this.syncWorldState();
       
       // Add initial colonists
       this.colonistManager.spawnColonist({ x: 25, y: 25 });
       this.colonistManager.spawnColonist({ x: 26, y: 26 });
       this.syncColonists();
+    } else {
+      console.log("Joining existing world...");
     }
     
     // Initialize player-specific state
